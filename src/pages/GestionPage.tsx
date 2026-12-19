@@ -538,12 +538,37 @@ export function GestionPage() {
             </div>
           </header>
           <div className="stat-grid">
-            <Stat label="Enviadas" value={stats.sent} />
-            <Stat label="Pendientes" value={stats.pending} />
-            <Stat label="Total confirmadas (fuera de fecha)" value={stats.confirmed} aside={stats.confirmedLate} />
-            <Stat label="Rechazadas" value={stats.declined} />
-            <Stat label="Asistentes" value={stats.attendees} />
-            <Stat label="Acompañantes" value={stats.companions} />
+            <Stat
+              label="Enviadas"
+              value={stats.sent}
+              tip="Cantidad de invitaciones activas creadas (cada fila de invitado cuenta como una)."
+            />
+            <Stat
+              label="Pendientes"
+              value={stats.pending}
+              tip="Invitaciones activas que todavía no enviaron ninguna respuesta."
+            />
+            <Stat
+              label="Total confirmadas (fuera de fecha)"
+              value={stats.confirmed}
+              aside={stats.confirmedLate}
+              tip="Invitaciones que confirmaron asistencia (al menos una persona). El número entre paréntesis son las que respondieron después del límite."
+            />
+            <Stat
+              label="Rechazadas"
+              value={stats.declined}
+              tip="Invitaciones que respondieron que no asisten."
+            />
+            <Stat
+              label="Asistentes"
+              value={stats.attendees}
+              tip="Total de personas que van a la fiesta. Si confirman de a dos, suma 2 (titular y acompañante)."
+            />
+            <Stat
+              label="Acompañantes"
+              value={stats.companions}
+              tip="Cuántas invitaciones confirmaron el segundo cupo. Ese acompañante ya está incluido en Asistentes."
+            />
           </div>
           <h3 className="canvas-sub">Restricciones alimentarias</h3>
           <ul className="diet-stats">
@@ -1138,9 +1163,30 @@ export function GestionPage() {
   );
 }
 
-function Stat({ label, value, aside }: { label: string; value: number; aside?: number }) {
+function Stat({ label, value, aside, tip }: { label: string; value: number; aside?: number; tip: string }) {
+  const tipRef = useRef<HTMLDialogElement>(null);
+  const tipTitle = useId();
+
   return (
     <article className="stat">
+      <button
+        type="button"
+        className="stat-info"
+        aria-label={`Qué significa ${label}`}
+        onClick={() => tipRef.current?.showModal()}
+      >
+        <Icon name="info" />
+      </button>
+      <dialog ref={tipRef} className="rental-dialog csv-help" aria-labelledby={tipTitle}>
+        <div className="rental-sheet">
+          <button type="button" className="rental-close" aria-label="Cerrar" onClick={() => tipRef.current?.close()}>
+            <Icon name="close" />
+          </button>
+          <p className="rental-kicker">Resumen</p>
+          <h2 id={tipTitle}>{label}</h2>
+          <p>{tip}</p>
+        </div>
+      </dialog>
       <strong>
         {value}
         {aside !== undefined ? <small className="stat-aside"> ({aside})</small> : null}

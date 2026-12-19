@@ -3208,6 +3208,7 @@ fieldset {
 }
 
 .stat {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -3218,6 +3219,34 @@ fieldset {
   font-size: 0.68em;
   font-weight: 500;
   color: var(--muted);
+}
+
+.stat-info {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.stat-info:hover,
+.stat-info:focus-visible {
+  color: #16356e;
+  background: var(--ivory);
+  outline: none;
+}
+
+.stat-info .material-symbols-outlined {
+  font-size: 1.05rem;
+  line-height: 1;
 }
 
 .count-grid div {

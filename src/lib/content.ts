@@ -38,7 +38,7 @@ export function parseSiteContent(input: unknown): SiteContent | null {
   const closing = text(source.closing, 800);
   const venueName = text(source.venue?.name, 120);
   const city = text(source.venue?.city, 120);
-  const mapsUrl = text(source.venue?.mapsUrl, 400);
+  const mapsUrl = text(source.venue?.mapsUrl, 500);
   const dressLabel = text(source.dressCode?.label, 40);
   const women = text(source.dressCode?.women, 240);
   const men = text(source.dressCode?.men, 240);

@@ -2,6 +2,9 @@ function mapsQuery(query: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
+const partyMapsUrl =
+  'https://www.google.com/maps/place/Parque+Policial+General+Jos%C3%A9+Gervasio+Artigas/@-34.8237969,-55.959506,18.5z/data=!4m15!1m8!3m7!1s0x959f89a5b52a6de3:0xbb54c2e3ce593537!2sJames+Summer+141,+15800+Ciudad+de+la+Costa,+Departamento+de+Canelones!3b1!8m2!3d-34.828581!4d-55.9665052!16s%2Fg%2F11d_7zn0xj!3m5!1s0x959f89a277412a17:0x7fb9a05d20d45ee8!8m2!3d-34.8240005!4d-55.9592241!16s%2Fg%2F11g_v2c5m';
+
 export type Dietary = 'none' | 'celiac' | 'vegetarian' | 'vegan' | 'other';
 export type Attendance = 'yes_one' | 'yes_two' | 'no';
 export type InvitationStatus = 'active' | 'revoked';
@@ -59,7 +62,7 @@ export const defaultSite: SiteContent = {
   venue: {
     name: 'Parque Policial Solymar',
     city: 'Ciudad de la Costa',
-    mapsUrl: mapsQuery('James Summer 141, 15800 Ciudad de la Costa, Departamento de Canelones'),
+    mapsUrl: partyMapsUrl,
   },
   ceremony: {
     date: '2026-12-18T10:45:00-03:00',
@@ -71,7 +74,7 @@ export const defaultSite: SiteContent = {
     date: '2026-12-19T20:00:00-03:00',
     place: 'Parque Policial Solymar',
     city: 'Ciudad de la Costa',
-    mapsUrl: mapsQuery('James Summer 141, 15800 Ciudad de la Costa, Departamento de Canelones'),
+    mapsUrl: partyMapsUrl,
   },
   dressCode: {
     label: 'Formal',

@@ -25,6 +25,8 @@ export async function seedIfEmpty() {
       published: defaultSite,
       publishedAt: new Date(),
     });
+  } else {
+    await replaceOldPartyMapsUrl(String(event._id));
   }
 
   const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
@@ -75,4 +77,21 @@ export async function seedIfEmpty() {
   }
 
   return event;
+}
+
+const oldPartyMapsUrl =
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent('James Summer 141, 15800 Ciudad de la Costa, Departamento de Canelones');
+
+async function replaceOldPartyMapsUrl(eventId: string) {
+  await EventModel.updateOne({ _id: eventId, 'draft.party.mapsUrl': oldPartyMapsUrl }, { $set: { 'draft.party.mapsUrl': defaultSite.party.mapsUrl } });
+  await EventModel.updateOne({ _id: eventId, 'draft.venue.mapsUrl': oldPartyMapsUrl }, { $set: { 'draft.venue.mapsUrl': defaultSite.venue.mapsUrl } });
+  await EventModel.updateOne(
+    { _id: eventId, 'published.party.mapsUrl': oldPartyMapsUrl },
+    { $set: { 'published.party.mapsUrl': defaultSite.party.mapsUrl } },
+  );
+  await EventModel.updateOne(
+    { _id: eventId, 'published.venue.mapsUrl': oldPartyMapsUrl },
+    { $set: { 'published.venue.mapsUrl': defaultSite.venue.mapsUrl } },
+  );
 }

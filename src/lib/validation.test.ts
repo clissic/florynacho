@@ -215,8 +215,10 @@ describe('fechas y archivos', () => {
 
   it('solo acepta mapas de Google en https', () => {
     expect(isSafeMapsUrl(defaultSite.venue.mapsUrl)).toBe(true);
+    expect(isSafeMapsUrl(defaultSite.party.mapsUrl)).toBe(true);
     expect(isSafeMapsUrl('javascript:alert(1)')).toBe(false);
     expect(parseSiteContent(defaultSite)?.couple.first).toBe('Florencia');
+    expect(parseSiteContent(defaultSite)?.party.mapsUrl).toBe(defaultSite.party.mapsUrl);
   });
 });
 
